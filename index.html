@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C&amp;L Aeronaves — Assessoria e Comércio de Aeronaves</title>
+  <meta name="description" content="C&L Assessoria e Comércio de Aeronaves: compra e venda de aeronaves executivas, importação, nacionalização e gerenciamento de aeronaves.">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="icon" href="logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="por-do-sol.jpg">
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  } }
+  </script>
+</head>
+<body class="is-loading">
+
+  <!-- Logo reaproveitável -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".45" stop-color="#c9ced6"/>
+        <stop offset=".55" stop-color="#8e96a2"/>
+        <stop offset="1" stop-color="#e9ecf0"/>
+      </linearGradient>
+      <linearGradient id="arcBlue" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2f6fd6" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#3d86ff"/>
+        <stop offset="1" stop-color="#1a3e8c" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="arcGreen" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#c8b25a" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#9ebf4a"/>
+        <stop offset="1" stop-color="#5f8a3a" stop-opacity="0"/>
+      </linearGradient>
+      <symbol id="logo" viewBox="0 0 200 200">
+        <path d="M49.5 28 A88 88 0 0 0 49.5 172" fill="none" stroke="url(#arcBlue)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M150.5 28 A88 88 0 0 1 150.5 172" fill="none" stroke="url(#arcGreen)" stroke-width="4" stroke-linecap="round"/>
+        <text x="100" y="104" text-anchor="middle" dominant-baseline="middle" font-family="Marcellus, Optima, serif" font-size="64" fill="url(#silver)" letter-spacing="-1">C&amp;L</text>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ ENTRADA: janela do avião ============ -->
+  <!-- ============ MUNDO 3D (fixo, atrás do conteúdo) ============ -->
+  <div class="world" aria-hidden="true">
+    <div class="world__sky"></div>
+    <div class="world__studio"></div>
+    <canvas class="world__canvas"></canvas>
+  </div>
+
+  <div id="intro" aria-hidden="true">
+    <div class="intro__logo"><svg><use href="#logo"/></svg><span>AERONAVES</span></div>
+    <button class="intro__skip" type="button">Pular</button>
+  </div>
+
+  <!-- ============ CABEÇALHO ============ -->
+  <header class="header">
+    <a href="#topo" class="header__logo" aria-label="C&L Aeronaves — início">
+      <svg><use href="#logo"/></svg>
+    </a>
+    <button class="header__menu" type="button" aria-expanded="false" aria-controls="menu">
+      <span>Menu</span><i></i>
+    </button>
+  </header>
+
+  <nav id="menu" class="menu" aria-hidden="true">
+    <ul>
+      <li><a href="#cj1-360">Experiência 360°</a></li>
+      <li><a href="#aeronaves">Aeronaves à venda</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+
+  <main id="topo">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero__content">
+        <p class="eyebrow">C&amp;L · Assessoria e Comércio de Aeronaves</p>
+        <h1 class="hero__title split">A aeronave certa<br>para a sua <em>missão</em>.</h1>
+        <p class="hero__sub reveal">Compra e venda de aeronaves executivas, importação, nacionalização e gerenciamento — com a discrição e o cuidado que cada voo exige.</p>
+        <a href="#aeronaves" class="btn btn--light reveal">Ver aeronaves à venda</a>
+      </div>
+      <div class="hero__scroll"><span>Role</span><i></i></div>
+    </section>
+
+    <!-- ============ VOO (vista de cima) ============ -->
+    <section class="flight" id="voo">
+      <div class="flight__sticky">
+        <div class="flight__texts">
+          <p class="flight__line">Do primeiro contato</p>
+          <p class="flight__line">à análise técnica de cada hora de voo</p>
+          <p class="flight__line">até a entrega da aeronave.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MANIFESTO ============ -->
+    <section class="statement solid">
+      <p class="eyebrow eyebrow--dark reveal">Quem somos</p>
+      <p class="statement__text words">Somos especializados em assessoria e comércio de aeronaves, dedicados a proporcionar uma experiência excepcional na busca pela aeronave ideal — para quem compra e para quem vende.</p>
+      <a class="link-line reveal" href="#contato">Agende uma conversa</a>
+    </section>
+
+    <!-- ============ 360 ============ -->
+    <section class="spin" id="cj1-360">
+      <div class="spin__sticky">
+        <div class="spin__head">
+          <p class="eyebrow">Experiência · Jato executivo</p>
+          <h2 class="spin__title">360<sup>°</sup></h2>
+        </div>
+        <div class="spin__notes">
+          <p data-at="0.12"><b>Avaliação técnica</b>Análise de horas, motores, aviônicos e histórico</p>
+          <p data-at="0.37"><b>Importação e nacionalização</b>Do exterior para o seu hangar, com toda a documentação</p>
+          <p data-at="0.62"><b>Compra e venda</b>A aeronave certa para o seu perfil de missão</p>
+          <p data-at="0.86"><b>Gerenciamento</b>Sua aeronave sempre pronta para voar</p>
+        </div>
+        <div class="spin__dial">
+          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/><circle class="spin__dial-progress" cx="60" cy="60" r="54"/></svg>
+          <span class="spin__deg">0°</span>
+        </div>
+        <p class="spin__hint">Arraste para girar</p>
+      </div>
+    </section>
+
+    <!-- ============ AERONAVES ============ -->
+    <section class="fleet solid" id="aeronaves">
+      <div class="fleet__intro">
+        <p class="eyebrow eyebrow--dark reveal">Aeronaves à venda</p>
+        <h2 class="section-title split">Disponíveis agora</h2>
+        <ol class="fleet__index"></ol>
+      </div>
+      <div class="fleet__list"></div>
+    </section>
+
+    <!-- ============ SERVIÇOS ============ -->
+    <section class="services solid" id="servicos">
+      <p class="eyebrow reveal">Serviços</p>
+      <h2 class="section-title split">Tudo o que envolve<br>a sua aeronave</h2>
+      <div class="services__list">
+        <article class="service reveal">
+          <span class="service__n">01</span>
+          <h3>Compra e venda de aeronaves executivas</h3>
+          <p>Encontramos a aeronave que equilibra velocidade, autonomia, capacidade e o tipo de operação das suas rotas — e anunciamos a sua para o comprador certo.</p>
+        </article>
+        <article class="service reveal">
+          <span class="service__n">02</span>
+          <h3>Importação e nacionalização</h3>
+          <p>Conduzimos todo o processo para trazer a aeronave do exterior e regularizá-la no Brasil, com segurança e transparência.</p>
+        </article>
+        <article class="service reveal">
+          <span class="service__n">03</span>
+          <h3>Gerenciamento de aeronaves</h3>
+          <p>Acompanhamento de manutenção, documentação e operação para que a sua aeronave esteja sempre pronta para voar.</p>
+        </article>
+      </div>
+      <figure class="services__media clip-reveal">
+        <img src="gen3.jpg" alt="Citation Gen3 sobrevoando o mar" loading="lazy">
+      </figure>
+      <p class="services__caption reveal">Novidade no mercado: a família <b>Citation Gen3</b> chega com Garmin Emergency Autoland, Autothrottles e SafeTaxi 3D.</p>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="contact solid" id="contato">
+      <svg class="contact__logo reveal"><use href="#logo"/></svg>
+      <h2 class="section-title split">Vamos encontrar<br>a sua próxima aeronave.</h2>
+      <p class="contact__sub reveal">Fale direto com a nossa equipe pelo WhatsApp.</p>
+      <div class="contact__people">
+        <a class="person reveal" href="https://wa.me/5514981630003?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20C%26L%20Aeronaves." target="_blank" rel="noopener">
+          <span class="person__name">Luis Ermano</span>
+          <span class="person__tel">(14) 98163-0003</span>
+          <span class="person__go">WhatsApp →</span>
+        </a>
+        <a class="person reveal" href="https://wa.me/5516997836751?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20C%26L%20Aeronaves." target="_blank" rel="noopener">
+          <span class="person__name">Caricio</span>
+          <span class="person__tel">(16) 99783-6751</span>
+          <span class="person__go">WhatsApp →</span>
+        </a>
+      </div>
+      <div class="contact__social reveal">
+        <a href="https://www.instagram.com/cl_aeronaves/" target="_blank" rel="noopener">Instagram @cl_aeronaves</a>
+        <a href="https://linktr.ee/cl_assessoria" target="_blank" rel="noopener">linktr.ee/cl_assessoria</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer solid">
+    <svg><use href="#logo"/></svg>
+    <p>C&amp;L — Assessoria e Comércio de Aeronaves</p>
+    <p class="footer__small">“A aeronave certa para sua missão.”</p>
+    <p class="footer__credits">Modelo 3D: “Bombardier Learjet 45” por KarimFatatry (CC BY 4.0) · Céu: Unsplash e Poly Haven</p>
+  </footer>
+
+  <!-- Galeria em tela cheia -->
+  <div class="lightbox" aria-hidden="true">
+    <button class="lightbox__close" type="button" aria-label="Fechar">×</button>
+    <button class="lightbox__nav lightbox__prev" type="button" aria-label="Anterior">‹</button>
+    <img alt="">
+    <button class="lightbox__nav lightbox__next" type="button" aria-label="Próxima">›</button>
+    <p class="lightbox__count"></p>
+  </div>
+
+  <a class="wa-float" href="https://wa.me/5514981630003?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20C%26L%20Aeronaves." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c1.9 1 4.1 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.3c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.9 1.2 1.3-3.7-.3-.4c-1.2-1.8-1.9-3.8-1.9-5.9C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6-4.9 10.5-11 10.5zm6-7.8c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.6-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 2-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
